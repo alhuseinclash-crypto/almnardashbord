@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم ملازم المنار</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">م</div>
+      <div>
+        <h1>ملازم المنار</h1>
+        <p>لوحة الإدارة الداخلية</p>
+      </div>
+    </div>
+    <nav>
+      <button class="nav active" data-page="dashboard">الرئيسية</button>
+      <button class="nav" data-page="orders">الطلبات</button>
+      <button class="nav" data-page="designers">المصممين</button>
+      <button class="nav" data-page="teachers">الأساتذة</button>
+      <button class="nav" data-page="payments">الحسابات</button>
+      <button class="nav" data-page="dues">مستحق التسديد</button>
+      <button class="nav" data-page="workflow">متابعة العمل</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h2 id="pageTitle">الرئيسية</h2>
+        <p>متابعة الطلبات، المصممين، الأساتذة والحسابات</p>
+      </div>
+      <button class="danger" id="clearAll">مسح كل البيانات</button>
+    </header>
+
+    <section id="dashboard" class="page active">
+      <div class="cards">
+        <div class="card"><span>إجمالي الطلبات</span><strong id="totalOrders">0</strong></div>
+        <div class="card"><span>طلبات قيد العمل</span><strong id="activeOrders">0</strong></div>
+        <div class="card"><span>طلبات مسبقة</span><strong id="preOrdersCount">0</strong></div>
+        <div class="card"><span>تسليم قريب</span><strong id="soonOrdersCount">0</strong></div>
+        <div class="card"><span>إجمالي الإيرادات</span><strong id="totalRevenue">0 د.ع</strong></div>
+        <div class="card"><span>المبالغ المطلوبة</span><strong id="totalDue">0 د.ع</strong></div>
+        <div class="card"><span>طلبات مستحقة</span><strong id="dueOrdersCount">0</strong></div>
+        <div class="card"><span>طلبات مدفوعة</span><strong id="paidOrders">0</strong></div>
+        <div class="card"><span>عدد المصممين</span><strong id="totalDesigners">0</strong></div>
+      </div>
+      <div class="panel">
+        <h3>آخر الطلبات</h3>
+        <div class="table-wrap"><table id="latestOrders"></table></div>
+      </div>
+    </section>
+
+    <section id="orders" class="page">
+      <div class="panel">
+        <h3>إضافة طلب جديد</h3>
+        <form id="orderForm" class="grid-form">
+          <input type="hidden" name="editId" id="editId">
+          <input name="title" placeholder="اسم الملزمة / المشروع" required>
+          <input name="teacher" placeholder="اسم الأستاذ" required>
+          <input name="designer" placeholder="اسم المصمم" required>
+          <input name="pagePrice" id="pagePrice" type="number" min="0" placeholder="سعر الصفحة بالدينار" required>
+          <input name="pageCount" id="pageCount" type="number" min="0" placeholder="عدد صفحات الملزمة" required>
+          <input name="finalPrice" id="finalPrice" type="text" placeholder="السعر النهائي تلقائي" readonly>
+          <input name="deposit" id="deposit" type="number" min="0" placeholder="العربون المستلم من الأستاذ">
+          <input name="remaining" id="remaining" type="text" placeholder="المتبقي تلقائي" readonly>
+          <input name="receivedDate" type="date" title="تاريخ الاستلام" required>
+          <input name="deadline" type="date" title="تاريخ التسليم المتوقع" required>
+          <select name="status">
+            <option>قيد العمل</option><option>طلب مسبق</option><option>مكتمل</option><option>متوقف</option><option>بانتظار موافقة</option>
+          </select>
+          <label class="checkline"><input type="checkbox" name="isPaid" value="1"> تم دفع حساب الملزمة كامل</label>
+          <textarea name="notes" placeholder="ملاحظات عن الملزمة / الاتفاق / التعديلات"></textarea>
+          <button type="submit" id="orderSubmitBtn">حفظ الطلب</button>
+          <button type="button" id="cancelEdit" class="secondary" style="display:none">إلغاء التعديل</button>
+        </form>
+      </div>
+      <div class="panel"><h3>قائمة الطلبات</h3><div class="table-wrap"><table id="ordersTable"></table></div></div>
+    </section>
+
+    <section id="designers" class="page">
+      <div class="panel">
+        <h3>إضافة مصمم</h3>
+        <form id="designerForm" class="grid-form">
+          <input name="name" placeholder="اسم المصمم" required>
+          <input name="phone" placeholder="رقم الهاتف" required>
+          <input name="specialty" placeholder="التخصص: أغلفة / داخلي / سوشيال" required>
+          <button type="submit">حفظ المصمم</button>
+        </form>
+      </div>
+      <div class="panel"><h3>المصممون</h3><div class="table-wrap"><table id="designersTable"></table></div></div>
+    </section>
+
+    <section id="teachers" class="page">
+      <div class="panel">
+        <h3>إضافة أستاذ</h3>
+        <form id="teacherForm" class="grid-form">
+          <input name="name" placeholder="اسم الأستاذ" required>
+          <input name="subject" placeholder="المادة" required>
+          <input name="phone" placeholder="رقم الهاتف" required>
+          <button type="submit">حفظ الأستاذ</button>
+        </form>
+      </div>
+      <div class="panel"><h3>الأساتذة</h3><div class="table-wrap"><table id="teachersTable"></table></div></div>
+    </section>
+
+    <section id="payments" class="page">
+      <div class="panel">
+        <h3>تسجيل دفعة</h3>
+        <form id="paymentForm" class="grid-form">
+          <input name="client" placeholder="اسم الزبون / الأستاذ" required>
+          <input name="amount" type="number" placeholder="المبلغ" required>
+          <select name="type"><option>وارد</option><option>مصروف</option></select>
+          <input name="note" placeholder="ملاحظة">
+          <button type="submit">حفظ الدفعة</button>
+        </form>
+      </div>
+      <div class="panel"><h3>الحسابات</h3><div class="table-wrap"><table id="paymentsTable"></table></div></div>
+      <div class="panel"><h3>طلبات غير مسددة بالكامل</h3><div class="table-wrap"><table id="dueOrdersTable"></table></div></div>
+    </section>
+
+
+
+    <section id="workflow" class="page">
+      <div class="cards compact-cards">
+        <div class="card"><span>قيد العمل الآن</span><strong id="workPageActive">0</strong></div>
+        <div class="card"><span>طلبات مسبقة</span><strong id="workPagePre">0</strong></div>
+        <div class="card"><span>اقترب موعد التسليم</span><strong id="workPageSoon">0</strong></div>
+      </div>
+      <div class="panel">
+        <h3>الطلبات التي اقترب موعد تسليمها</h3>
+        <p class="hint">تظهر هنا طلبات قيد العمل التي موعد تسليمها خلال 3 أيام أو متأخرة.</p>
+        <div class="table-wrap"><table id="soonTable"></table></div>
+      </div>
+      <div class="panel">
+        <h3>الطلبات قيد العمل</h3>
+        <div class="table-wrap"><table id="workingTable"></table></div>
+      </div>
+      <div class="panel">
+        <h3>الطلبات المسبقة</h3>
+        <div class="table-wrap"><table id="preOrdersTable"></table></div>
+      </div>
+    </section>
+
+    <section id="dues" class="page">
+      <div class="cards compact-cards">
+        <div class="card"><span>عدد الطلبات المستحقة</span><strong id="duesPageCount">0</strong></div>
+        <div class="card"><span>إجمالي المبلغ المطلوب</span><strong id="duesPageTotal">0 د.ع</strong></div>
+        <div class="card"><span>إجمالي العربون المستلم</span><strong id="duesPageDeposit">0 د.ع</strong></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>منو مستحق التسديد</h3>
+          <input id="duesSearch" class="search-input" placeholder="بحث باسم الأستاذ أو الملزمة...">
+        </div>
+        <p class="hint">هنا تظهر فقط الطلبات غير المسددة بالكامل حتى تعرف شكد تطلب ومن أي أستاذ.</p>
+        <div class="table-wrap"><table id="settlementTable"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
